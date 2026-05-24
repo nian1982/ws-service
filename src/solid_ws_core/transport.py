@@ -1,0 +1,16 @@
+from typing import Any, Protocol, runtime_checkable
+
+
+@runtime_checkable
+class WebSocketTransport(Protocol):
+    async def accept(self) -> None: ...
+
+    async def send_json(self, data: dict[str, Any]) -> None: ...
+
+    async def receive_json(self) -> dict[str, Any]: ...
+
+    async def close(self, code: int = 1000) -> None: ...
+
+    @property
+    def client_state(self) -> Any:
+        ...
